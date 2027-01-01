@@ -149,7 +149,7 @@ export class ChatModal extends EvonModal {
 			if (!answer.includes(`[${i + 1}]`)) return [];
 			const file = this.app.vault.getFileByPath(source.path);
 			const link = file ? this.app.fileManager.generateMarkdownLink(file, this.app.workspace.getActiveFile()?.path ?? '') : source.path;
-			return [`- [${i + 1}] ${link}`];
+			return [`- Source [${i + 1}] · ${link}`];
 		});
 		return references.length ? answer + '\n\n' + references.join('\n') : answer;
 	}

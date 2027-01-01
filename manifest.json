@@ -1,7 +1,7 @@
 {
 	"id": "gnani-ai",
 	"name": "Gnani AI",
-	"version": "0.3.0",
+	"version": "0.3.1",
 	"minAppVersion": "1.13.2",
 	"description": "Chat with Evon, ask about notes, rewrite, translate, summarize, dictate, transcribe audio, and read aloud.",
 	"author": "Gaurav Chaudhary",

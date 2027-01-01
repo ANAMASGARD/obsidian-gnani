@@ -21,10 +21,10 @@ function note(selection: string, suffix = '') {
 }
 
 it('adds a summary after the original selection and before unrelated text', () => {
-	const {target, editor, end} = note('First paragraph.', 'Following paragraph.');
+	const {target, editor, end} = note('First paragraph.', '\nFollowing paragraph.');
 	expect(target.selection).toBe('First paragraph.');
 	target.insert('Review', true);
-	expect(editor.replaceRange).toHaveBeenCalledExactlyOnceWith('\n\nReview\n\n', end);
+	expect(editor.replaceRange).toHaveBeenCalledExactlyOnceWith('\n\nReview\n', end);
 });
 
 it('inserts voice typing at the captured cursor without replacing text', () => {
@@ -51,4 +51,10 @@ it('uses only a captured selection for Q&A and protects replacements from stale 
 	editor.getValue.mockReturnValueOnce('Changed');
 	expect(() => target.replace('other')).toThrow(/note changed/);
 	expect(editor.replaceRange).toHaveBeenCalledOnce();
+});
+
+it('inserts below the whole line when a question covers part of a sentence', () => {
+	const {target, editor} = note('First', ' sentence.');
+	target.insert('Answer', true);
+	expect(editor.replaceRange).toHaveBeenCalledExactlyOnceWith('\n\nAnswer', {line: 0, ch: 15});
 });

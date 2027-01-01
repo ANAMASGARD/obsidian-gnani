@@ -31,11 +31,15 @@ export function captureTarget(app: App, editor: Editor, view: MarkdownFileInfo) 
 		},
 		insert(text: string, summary: boolean) {
 			checkNote();
+			// A selection can end mid-sentence or at a visual wrap in Live Preview.
+			// Place standalone results after the logical line without splitting it.
+			const newline = original.indexOf('\n', offset);
+			const at = summary ? (newline < 0 ? original.length : newline) : offset;
 			const before = summary ? '\n\n' : selection ? '\n' : '';
-			const after = summary && original.slice(offset).trim() ? '\n\n' : '';
+			const after = summary && /^\n[^\n]/.test(original.slice(at)) ? '\n' : '';
 			const insert = before + text + after;
-			editor.replaceRange(insert, end);
-			editor.setCursor(editor.offsetToPos(offset + insert.length));
+			editor.replaceRange(insert, at === offset ? end : editor.offsetToPos(at));
+			editor.setCursor(editor.offsetToPos(at + before.length + text.length));
 		},
 	};
 }
