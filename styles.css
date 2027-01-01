@@ -1,1 +1,209 @@
-/* The setup command uses the native Obsidian notice styles. */
+.gnani-session {
+	width: min(540px, 92vw);
+}
+
+.gnani-session .gnani-detail {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	margin: 0 0 var(--size-4-4);
+}
+
+.gnani-session .gnani-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--size-4-2);
+	margin-top: var(--size-4-4);
+}
+
+.gnani-session .gnani-wave,
+.gnani-session .gnani-player,
+.gnani-session .gnani-progress,
+.gnani-session textarea.gnani-result {
+	width: 100%;
+	display: block;
+}
+
+.gnani-session .gnani-wave {
+	color: var(--interactive-accent);
+	background: var(--background-secondary);
+	border-radius: var(--radius-m);
+}
+
+.gnani-session .gnani-time {
+	text-align: center;
+	margin-top: var(--size-4-3);
+	font-size: var(--font-text-size);
+	font-variant-numeric: tabular-nums;
+}
+
+.gnani-session .gnani-result,
+.gnani-session .gnani-quote {
+	font-family: var(--font-text);
+	font-size: var(--font-text-size);
+	line-height: 1.55;
+	max-height: 40vh;
+	overflow: auto;
+	padding: var(--size-4-3);
+}
+
+.gnani-session .gnani-quote {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--size-4-3);
+	border-radius: var(--radius-m);
+	background: var(--background-secondary);
+	margin-bottom: var(--size-4-4);
+	overflow-wrap: anywhere;
+}
+
+.gnani-session .gnani-quote .svg-icon {
+	color: var(--text-accent);
+	vertical-align: middle;
+}
+
+.gnani-evon {
+	width: min(680px, 92vw);
+}
+
+.gnani-evon .gnani-controls,
+.gnani-evon .gnani-model,
+.gnani-evon .gnani-controls label,
+.gnani-evon .gnani-source-row {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-2);
+}
+
+.gnani-evon .gnani-controls {
+	flex-wrap: wrap;
+	justify-content: space-between;
+	margin-block: var(--size-4-2);
+}
+
+.gnani-evon .gnani-controls label,
+.gnani-evon .gnani-subhead {
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-semibold);
+}
+
+.gnani-evon .gnani-subhead {
+	margin: var(--size-4-3) 0 var(--size-4-2);
+}
+
+.gnani-evon .gnani-model {
+	margin-inline-end: auto;
+	color: var(--text-accent);
+	font-weight: var(--font-semibold);
+}
+
+.gnani-evon .gnani-model svg {
+	display: block;
+	width: 17px;
+	height: 17px;
+}
+
+.gnani-evon .gnani-prompt {
+	display: block;
+	width: 100%;
+	font-size: var(--font-ui-medium);
+	padding: var(--size-4-3);
+	line-height: 1.45;
+	resize: vertical;
+}
+
+.gnani-evon .gnani-source,
+.gnani-evon .gnani-log {
+	background: var(--background-secondary);
+	border-radius: var(--radius-m);
+	padding: var(--size-4-3);
+}
+
+.gnani-evon .gnani-source {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+	font-size: var(--font-ui-small);
+}
+
+.gnani-evon .gnani-source summary {
+	cursor: pointer;
+	color: var(--text-normal);
+	font-weight: var(--font-medium);
+}
+
+.gnani-evon .gnani-sources {
+	overflow-y: auto;
+	max-height: 22vh;
+}
+
+.gnani-evon .gnani-source-row + .gnani-source-row {
+	margin-top: var(--size-4-1);
+}
+
+.gnani-evon .gnani-excerpt {
+	max-height: 17vh;
+	overflow: auto;
+	margin-top: var(--size-4-2);
+	color: var(--text-muted);
+}
+
+.gnani-evon .gnani-body,
+.gnani-evon .gnani-excerpt {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	user-select: text;
+	line-height: 1.5;
+}
+
+.gnani-chat .gnani-log {
+	height: min(37vh, 400px);
+	overflow-y: auto;
+	margin-block: var(--size-4-3);
+}
+
+.gnani-chat .gnani-intro {
+	margin: auto;
+	min-height: 100%;
+	max-width: 38ch;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: var(--size-4-2);
+	text-align: center;
+	color: var(--text-muted);
+	line-height: 1.5;
+}
+
+.gnani-chat .gnani-intro strong {
+	font-size: var(--font-ui-large);
+	color: var(--text-normal);
+}
+
+.gnani-chat .gnani-message {
+	width: fit-content;
+	max-width: 95%;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	padding: var(--size-4-3) var(--size-4-4);
+	margin-bottom: var(--size-4-3);
+}
+
+.gnani-chat .gnani-message.gnani-user {
+	margin-inline-start: auto;
+	background: color-mix(in srgb, var(--interactive-accent) 13%, var(--background-primary));
+}
+
+.gnani-chat .gnani-byline {
+	color: var(--text-accent);
+	font-weight: var(--font-semibold);
+	font-size: var(--font-ui-small);
+	margin-bottom: var(--size-4-1);
+}
+
+.gnani-chat .gnani-hint {
+	flex: 1;
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}

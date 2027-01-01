@@ -1,12 +1,16 @@
 import { Plugin } from 'obsidian';
+import { registerCommands } from './commands';
 import { checkSetup } from './commands/check-setup';
+import { settingsFrom } from './settings/config';
+import { GnaniSettingsTab } from './settings/tab';
 
 export default class GnaniPlugin extends Plugin {
-	onload(): void {
-		this.addCommand({
-			id: 'check-setup',
-			name: 'Check setup',
-			callback: checkSetup,
-		});
+	settings = settingsFrom(null);
+
+	async onload() {
+		this.settings = settingsFrom(await this.loadData());
+		this.addSettingTab(new GnaniSettingsTab(this.app, this));
+		this.addCommand({id: 'check-setup', name: 'Check setup', callback: checkSetup});
+		registerCommands(this);
 	}
 }

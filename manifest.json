@@ -1,9 +1,9 @@
 {
 	"id": "gnani-ai",
 	"name": "Gnani AI",
-	"version": "0.1.0",
-	"minAppVersion": "1.8.0",
-	"description": "Check the local setup for Gnani AI dictation, text-to-speech, and summaries.",
+	"version": "0.3.0",
+	"minAppVersion": "1.13.2",
+	"description": "Chat with Evon, ask about notes, rewrite, translate, summarize, dictate, transcribe audio, and read aloud.",
 	"author": "Gaurav Chaudhary",
 	"authorUrl": "https://github.com/ANAMASGARD",
 	"isDesktopOnly": true
