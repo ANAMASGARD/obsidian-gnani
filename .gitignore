@@ -1,0 +1,22 @@
+# Editors and operating systems
+.vscode/
+*.iml
+.idea/
+.DS_Store
+
+# Dependencies, build output and tests
+node_modules/
+main.js
+dist/
+*.map
+coverage/
+*.log
+*.example.ts
+*.ts.example
+
+# Credentials and Obsidian runtime data
+.env
+.env.*
+!.env.example
+data.json
+.obsidian/

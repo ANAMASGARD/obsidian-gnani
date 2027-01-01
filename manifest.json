@@ -1,0 +1,10 @@
+{
+	"id": "gnani-ai",
+	"name": "Gnani AI",
+	"version": "0.1.0",
+	"minAppVersion": "1.8.0",
+	"description": "Check the local setup for Gnani AI dictation, text-to-speech, and summaries.",
+	"author": "Gaurav Chaudhary",
+	"authorUrl": "https://github.com/ANAMASGARD",
+	"isDesktopOnly": true
+}
