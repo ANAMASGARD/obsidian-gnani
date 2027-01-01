@@ -6,17 +6,19 @@ Chat with Evon, ask questions across selected notes, rewrite passages, translate
 
 ## Install and connect
 
-1. Download the three assets from the [latest release](https://github.com/ANAMASGARD/obsidian-gnani/releases/latest). Create `.obsidian/plugins/gnani-ai/` inside your vault. Copy `main.js`, `manifest.json` and `styles.css` directly into that folder. If using the ZIP, extract the included `gnani-ai` folder into `.obsidian/plugins/`.
-2. Restart Obsidian. In **Settings → Community plugins**, allow community plugins and enable **Gnani AI**.
+1. In **Settings → Community plugins**, allow community plugins. Select **Browse**, search for [Gnani AI](https://community.obsidian.md/plugins/gnani-ai), then select **Install** and **Enable**.
+2. Look for the Gnani logo on the ribbon above the microphone. The logo opens **Chat with Evon** after setup. The microphone starts voice typing.
 3. Obtain a [Gnani API key](https://docs.gnani.ai/api/introduction/quick-start) with access to speech recognition, speech synthesis and Evon. Under **Settings → Gnani AI → API key**, select **Link**. Choose an existing keychain entry or select **Add secret**, enter a lowercase ID such as `gnani-ai` and the key, then save.
 4. Review what each command sends below. Turn on **Allow cloud processing** to use Gnani AI in this vault. [Usage may incur charges](https://docs.gnani.ai/resources/limits-and-billing).
 5. Open a Markdown note in editing mode. Press **Ctrl+P** or **Cmd+P** and search for **Gnani AI**. To verify the installation offline, run **Check setup**. This checks plugin loading only.
+
+For a manual install, copy `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/ANAMASGARD/obsidian-gnani/releases/latest) into `.obsidian/plugins/gnani-ai/` inside your vault. Restart Obsidian and enable **Gnani AI** in **Settings → Community plugins**. The logo is bundled in `main.js` and works offline.
 
 ## Commands
 
 | Command | What to do | What goes to Gnani AI |
 | --- | --- | --- |
-| **Chat with Evon** | Use the chat ribbon icon or command palette. Ask a question, send follow-ups, and copy or insert answers. | The message and recent exchanges go to Evon v3.5. No note is attached by default. |
+| **Chat with Evon** | Select the Gnani logo in the ribbon or use the command palette. Ask a question, send follow-ups, and copy or insert answers. | The message and recent exchanges go to Evon v3.5. No note is attached by default. |
 | **Ask about notes** | Select a passage or open a note, preview the numbered sources, then ask a question. Use **Add note** to include other notes. | The question, attached text and recent exchanges go to Evon v3.5 on each send. |
 | **Rewrite selection** | Pick a writing style, optionally give instructions and select **Rewrite**. | The selected text, style and instructions go to Evon v3.5. |
 | **Translate selection** | Choose a target language and select **Translate**. | The selected text and requested language go to Evon v3.5. |

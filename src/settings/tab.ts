@@ -1,9 +1,21 @@
 import { PluginSettingTab, type SettingDefinitionItem } from 'obsidian';
+import { addLogo, GNANI_ICON } from '../components/logo';
 import { EVON_LANGUAGES, LANGUAGES, SPEEDS, VOICES, type Preferences } from './config';
 
 export class GnaniSettingsTab extends PluginSettingTab {
+	override icon = GNANI_ICON;
+
 	getSettingDefinitions(): SettingDefinitionItem<keyof Preferences>[] {
 		return [
+			{
+				name: 'Gnani AI',
+				desc: 'Prisma v3.0 · Timbre v3.0 · Evon v3.5',
+				searchable: false,
+				render: setting => {
+					setting.setClass('gnani-brand');
+					addLogo(setting.settingEl);
+				},
+			},
 			{
 				name: 'API key',
 				desc: 'Create or select a secret in the Obsidian keychain. Only its name is saved in plugin settings.',

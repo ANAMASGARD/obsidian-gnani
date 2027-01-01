@@ -4,14 +4,22 @@ import manifest from '../manifest.json';
 import pkg from '../package.json';
 import versions from '../versions.json';
 import GnaniPlugin from '../src/main';
+import { GNANI_ICON } from '../src/components/logo';
 
-const { addCommand, showNotice, sendRequest } = vi.hoisted(() => ({
+const { addCommand, showNotice, sendRequest, addIcon, removeIcon, addSettingTab, addRibbonIcon, register } = vi.hoisted(() => ({
 	addCommand: vi.fn<(command: Command) => void>(),
+	addIcon: vi.fn(),
+	removeIcon: vi.fn(),
+	addSettingTab: vi.fn(),
+	addRibbonIcon: vi.fn(),
+	register: vi.fn<(cleanup: () => void) => void>(),
 	showNotice: vi.fn<(message: string) => void>(),
 	sendRequest: vi.fn(),
 }));
 
 vi.mock('obsidian', () => ({
+	addIcon,
+	removeIcon,
 	requestUrl: sendRequest,
 	request: sendRequest,
 	Modal: class {},
@@ -20,9 +28,9 @@ vi.mock('obsidian', () => ({
 	Plugin: class {
 		constructor(public app: App) {}
 		loadData = vi.fn().mockResolvedValue(null);
-		addRibbonIcon = vi.fn();
-		addSettingTab = vi.fn();
-		register = vi.fn();
+		addRibbonIcon = addRibbonIcon;
+		addSettingTab = addSettingTab;
+		register = register;
 		addCommand = addCommand;
 	},
 	Notice: class {
@@ -62,6 +70,18 @@ it('keeps the plugin identity and release metadata consistent', () => {
 	expect(manifest.isDesktopOnly).toBe(true);
 	expect(manifest.version).toBe(pkg.version);
 	expect(versions).toMatchObject({ [manifest.version]: manifest.minAppVersion });
+});
+
+it('uses one locally registered logo for the settings tab and chat shortcut and removes it on unload', async () => {
+	const plugin = new GnaniPlugin({} as App, manifest);
+	await plugin.onload();
+	expect(addIcon).toHaveBeenCalledExactlyOnceWith(GNANI_ICON, expect.stringContaining('<image '));
+	expect(addSettingTab).toHaveBeenCalledWith(expect.objectContaining({icon: GNANI_ICON}));
+	expect(addRibbonIcon).toHaveBeenCalledWith(GNANI_ICON, 'Chat with Evon', expect.any(Function));
+	expect(addRibbonIcon).toHaveBeenCalledWith('mic', 'Start voice typing', expect.any(Function));
+	for (const [cleanup] of register.mock.calls) cleanup();
+	expect(removeIcon).toHaveBeenCalledExactlyOnceWith(GNANI_ICON);
+	expect(sendRequest).not.toHaveBeenCalled();
 });
 
 it('guards every cloud command before reading a note or opening a microphone', async () => {

@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-gnani",
-	"version": "0.3.1",
+	"version": "0.3.2",
 	"private": true,
 	"description": "Multilingual voice AI integration for Obsidian using Gnani AI",
 	"author": "Gaurav Chaudhary",

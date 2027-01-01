@@ -15,6 +15,7 @@ const context = await esbuild.context({
 		js: banner,
 	},
 	entryPoints: ['src/main.ts'],
+	loader: { '.png': 'dataurl' },
 	bundle: true,
 	external: [
 		'obsidian',

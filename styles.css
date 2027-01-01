@@ -1,3 +1,22 @@
+.gnani-logo {
+	display: block;
+	flex: none;
+	width: 30px;
+	height: 30px;
+	border-radius: 22%;
+}
+
+.gnani-brand .gnani-logo {
+	width: 44px;
+	height: 44px;
+	margin-inline-end: var(--size-4-3);
+}
+
+.gnani-brand .setting-item-name {
+	font-size: var(--font-ui-large);
+	font-weight: var(--font-semibold);
+}
+
 .gnani-session {
 	width: min(540px, 92vw);
 }
@@ -95,12 +114,6 @@
 	margin-inline-end: auto;
 	color: var(--text-accent);
 	font-weight: var(--font-semibold);
-}
-
-.gnani-evon .gnani-model svg {
-	display: block;
-	width: 17px;
-	height: 17px;
 }
 
 .gnani-evon .gnani-prompt {

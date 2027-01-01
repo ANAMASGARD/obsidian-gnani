@@ -1,4 +1,5 @@
-import { ButtonComponent, setIcon, type App, type TFile } from 'obsidian';
+import { ButtonComponent, type App, type TFile } from 'obsidian';
+import { addLogo } from '../components/logo';
 import type { GnaniClient } from '../services/client';
 import type { Target } from '../commands/target';
 import {
@@ -38,7 +39,7 @@ export class ChatModal extends EvonModal {
 		this.modalEl.addClass('gnani-chat');
 		const toolbar = this.contentEl.createDiv({cls: 'gnani-controls'});
 		const model = toolbar.createDiv({cls: 'gnani-model'});
-		setIcon(model.createSpan(), 'sparkles');
+		addLogo(model, 'Gnani AI');
 		model.createSpan({text: 'Evon v3.5'});
 		this.add = new ButtonComponent(toolbar).setButtonText('Add note').onClick(() => {
 			this.picker = new NotePicker(this.app, this.sources, file => { void this.attach(file); });

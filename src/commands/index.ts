@@ -1,5 +1,6 @@
 import { FuzzySuggestModal, MarkdownView, Notice, type Editor, type MarkdownFileInfo, type TFile } from 'obsidian';
 import type GnaniPlugin from '../main';
+import { GNANI_ICON } from '../components/logo';
 import { ChatModal } from '../modals/chat';
 import { WritingModal } from '../modals/writing';
 import { WRITING_LIMIT } from '../services/evon';
@@ -107,7 +108,7 @@ export function registerCommands(plugin: GnaniPlugin) {
 	plugin.addCommand({id: 'chat', name: 'Chat with Evon', callback: () => chat(false)});
 	plugin.addCommand({id: 'ask-notes', name: 'Ask about notes', callback: () => chat(true)});
 
-	plugin.addRibbonIcon('messages-square', 'Chat with Evon', () => chat(false));
+	plugin.addRibbonIcon(GNANI_ICON, 'Chat with Evon', () => chat(false));
 	plugin.addRibbonIcon('mic', 'Start voice typing', () => {
 		const view = app.workspace.getActiveViewOfType(MarkdownView);
 		if (!view || view.getMode() !== 'source') {

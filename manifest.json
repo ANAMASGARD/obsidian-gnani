@@ -1,9 +1,9 @@
 {
 	"id": "gnani-ai",
 	"name": "Gnani AI",
-	"version": "0.3.1",
+	"version": "0.3.2",
 	"minAppVersion": "1.13.2",
-	"description": "Chat with Evon, ask about notes, rewrite, translate, summarize, dictate, transcribe audio, and read aloud.",
+	"description": "Dictate and transcribe audio with Gnani AI’s Prisma v3.0. Listen to notes with Timbre v3.0. Chat with Evon v3.5 to ask about your notes, rewrite, translate, and summarize.",
 	"author": "Gaurav Chaudhary",
 	"authorUrl": "https://github.com/ANAMASGARD",
 	"isDesktopOnly": true
